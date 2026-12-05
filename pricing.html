@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing · The Natural Developer</title>
+<meta name="description" content="Clear website prices: Starter, Business, Online Shop and custom apps & software. Start with a deposit, pay the rest when you're happy.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<main>
+  <section class="page-hero">
+    <div class="wrap" style="text-align:center">
+      <span class="eyebrow">Pricing</span>
+      <h1>Simple, honest pricing</h1>
+      <p class="lead" style="margin:10px auto 0">One-off prices in <span class="cur">USD</span>. Pay a <span class="dep">50%</span> deposit to start, and the rest only when you've seen and approved your website.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap">
+      <div class="plans" id="plans"></div>
+    </div>
+  </section>
+
+  <section class="bg-cream">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Add-ons</span><h2>Extras when you need them</h2><p class="lead">Add any of these to your order, or later.</p></div>
+      <div class="addons" id="addons"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid g2" style="align-items:center;gap:56px">
+      <div class="reveal">
+        <span class="eyebrow">How payment works</span>
+        <h2>You only pay the rest when you're happy</h2>
+        <p>We keep it fair and simple for both sides.</p>
+      </div>
+      <div class="grid steps reveal" style="gap:28px">
+        <div class="step"><h3>Deposit to start</h3><p><span class="dep">50%</span> when you order. This books your spot and we start designing.</p></div>
+        <div class="step"><h3>Preview & changes</h3><p>You get a private preview link of your real website and ask for changes.</p></div>
+        <div class="step"><h3>Final payment & launch</h3><p>When you approve it, pay the rest and we put it live on your domain.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap"><div class="cta-band reveal">
+      <div><h2>Not sure which package?</h2><p>Tell us about your business and we'll recommend the right one, no pressure.</p></div>
+      <div class="acts"><a class="btn btn-honey" href="contact.html">Ask us</a><a class="btn btn-light" href="templates.html">Browse designs</a></div>
+    </div></div>
+  </section>
+</main>
+<div id="site-foot"></div>
+<script src="assets/js/templates-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/cards.js"></script>
+<script>
+  document.getElementById("plans").innerHTML = planCards(CONFIG.packages);
+  document.getElementById("addons").innerHTML = CONFIG.addons.map(a => `<div class="addon reveal in"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
+  document.querySelectorAll(".dep").forEach(e => e.textContent = CONFIG.depositPercent + "%");
+  document.querySelectorAll(".cur").forEach(e => e.textContent = CONFIG.currency);
+</script>
+</body>
+</html>

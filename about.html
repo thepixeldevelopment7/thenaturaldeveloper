@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About & FAQ · The Natural Developer</title>
+<meta name="description" content="Who we are, how we work, and answers to common questions about getting your business website built.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<main>
+  <section class="page-hero">
+    <div class="wrap grid g2" style="align-items:center;gap:56px">
+      <div>
+        <span class="eyebrow">About us</span>
+        <h1>Technology that feels <em class="hl">natural</em>.</h1>
+        <p class="lead">We're a small, independent studio building websites, apps and software for small businesses around the world. We think a great website should feel as natural as walking into your favourite café: simple, warm and easy.</p>
+      </div>
+      <div class="card" style="padding:36px;background:var(--g900);border:0;color:#e8efe9">
+        <img src="assets/img/logo.svg" alt="" style="width:64px;height:64px;margin-bottom:18px">
+        <h3 style="color:#fff">Our promise</h3>
+        <ul class="ticks" style="margin:0">
+          <li style="color:#c7d6cc">You see your website before you pay the rest</li>
+          <li style="color:#c7d6cc">Clear prices, no hidden fees</li>
+          <li style="color:#c7d6cc">Fast, mobile-first, built to last</li>
+          <li style="color:#c7d6cc">Real people who reply quickly</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">How we work</span><h2>Small studio. Big care.</h2></div>
+      <div class="grid g3">
+        <div class="card reveal"><h3>Designs made for your industry</h3><p>Every design starts from what customers in your industry actually need: menus for cafés, booking for clinics, checkout for shops.</p></div>
+        <div class="card reveal"><h3>Your content, done for you</h3><p>Send us your menu, photos and details. We write, arrange and polish everything so it looks professional.</p></div>
+        <div class="card reveal"><h3>Support after launch</h3><p>Need a price changed or a new photo? Our care plan keeps your site updated, secure and online.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream" id="faq">
+    <div class="wrap grid g2" style="gap:56px;align-items:start">
+      <div class="reveal"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2><p class="lead">Can't find your answer? <a href="contact.html">Ask us</a>, and we usually reply within a day.</p></div>
+      <div class="faq reveal">
+        <details open><summary>How long does it take?</summary><p>Most websites are ready to preview in <span class="days">7–14</span> days after we receive your content. Online shops and apps take longer, and we'll give you a clear timeline before you start.</p></details>
+        <details><summary>What if I don't like the preview?</summary><p>Every package includes rounds of changes. We adjust colours, layout, text and photos until it feels right before you pay the final amount.</p></details>
+        <details><summary>How does the deposit work?</summary><p>You pay a <span class="dep">50%</span> deposit when you order to book your spot. The rest is paid only after you've approved your website, just before it goes live. See our <a href="terms.html#refunds">refund policy</a>.</p></details>
+        <details><summary>Can I use a design for a different type of business?</summary><p>Yes. Every design can be adapted. Pick the style you love and we change the sections to fit your business.</p></details>
+        <details><summary>Do I need my own domain and hosting?</summary><p>No problem if you don't have them. We can help you buy a domain, and hosting is included in our care plan. If you already have them, we'll use yours.</p></details>
+        <details><summary>Can I edit the website myself later?</summary><p>For simple changes we can set you up with an easy editor, or we make the changes for you on the care plan, usually within a day.</p></details>
+        <details><summary>Do you work with clients in my country?</summary><p>Yes, we work with businesses worldwide, fully online, by email, video call or WhatsApp. Prices are shown in <span class="cur">USD</span>.</p></details>
+        <details><summary>Do you build apps and software too?</summary><p>Yes: mobile apps, booking systems, CRMs, inventory tools and dashboards. These are quoted after a free call. <a href="contact.html?topic=app">Get a quote</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap"><div class="cta-band reveal">
+      <div><h2>Let's make something natural.</h2><p>Browse designs or tell us what you need.</p></div>
+      <div class="acts"><a class="btn btn-honey" href="templates.html">Browse designs</a><a class="btn btn-light" href="contact.html">Contact us</a></div>
+    </div></div>
+  </section>
+</main>
+<div id="site-foot"></div>
+<script src="assets/js/templates-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  document.querySelectorAll(".dep").forEach(e => e.textContent = CONFIG.depositPercent + "%");
+  document.querySelectorAll(".cur").forEach(e => e.textContent = CONFIG.currency);
+  document.querySelectorAll(".days").forEach(e => e.textContent = CONFIG.deliveryDays);
+</script>
+</body>
+</html>

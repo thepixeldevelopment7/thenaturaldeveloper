@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms & refund policy · The Natural Developer</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>.legal{max-width:760px}.legal h2{font-size:1.5rem;margin-top:1.6em}</style>
+</head>
+<body>
+<div id="site-head"></div>
+<main>
+  <section class="page-hero"><div class="wrap"><span class="eyebrow">Legal</span><h1>Terms of service</h1><p class="lead">Plain-English terms for working with us.</p></div></section>
+  <section style="padding-top:24px"><div class="wrap legal">
+    <p class="notice"><b>Draft:</b> starter terms. Have them reviewed for your country before launch.</p>
+    <h2>1. What we provide</h2><p>We design and build websites, apps and software as described in the package you choose and any add-ons listed in your order.</p>
+    <h2>2. Payments</h2><p>A deposit (<span class="dep">50%</span> of the order total) is paid when you order. The remaining balance is due after you approve your website and before it goes live. Prices are in <span class="cur">USD</span> unless agreed otherwise.</p>
+    <h2>3. Your content</h2><p>You confirm you have the right to use any logos, photos, text and other material you send us. If you have no photos, we may use licensed stock images.</p>
+    <h2>4. Changes</h2><p>Each package includes a set number of change rounds. Extra changes or new features outside the order can be quoted separately.</p>
+    <h2>5. Ownership</h2><p>Once the full balance is paid, the website design and content made for you are yours to use. We may show the finished work in our portfolio unless you ask us not to.</p>
+    <h2 id="refunds">6. Refund policy</h2><p>If you cancel before we start design work, your deposit is refunded in full. After design work has started, the deposit covers work already done and is non-refundable. If we cannot deliver what was agreed, we refund what you have paid.</p>
+    <h2>7. Hosting & care plan</h2><p>Monthly care plans can be cancelled any time with 30 days' notice.</p>
+    <h2>8. Contact</h2><p>Questions about these terms: <a class="mail" href="#"></a></p>
+  </div></section>
+</main>
+<div id="site-foot"></div>
+<script src="assets/js/templates-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  document.querySelectorAll(".dep").forEach(e => e.textContent = CONFIG.depositPercent + "%");
+  document.querySelectorAll(".cur").forEach(e => e.textContent = CONFIG.currency);
+  document.querySelectorAll(".mail").forEach(a => { a.textContent = CONFIG.email; a.href = "mailto:" + CONFIG.email; });
+</script>
+</body>
+</html>

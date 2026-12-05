@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · The Natural Developer</title>
+<meta name="description" content="Ask a question, request a custom design, or get a quote for an app or software.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<main>
+  <section class="page-hero"><div class="wrap"><span class="eyebrow">Contact</span><h1>Let's talk</h1><p class="lead">Questions, custom designs, or an app idea. Tell us what you need and we'll reply within one business day.</p></div></section>
+  <section style="padding-top:24px">
+    <div class="wrap grid g2" style="gap:48px;align-items:start">
+      <form class="form card" id="cf" novalidate>
+        <div class="row2">
+          <div class="field"><label for="n">Your name</label><input id="n" autocomplete="name" required></div>
+          <div class="field"><label for="e">Email</label><input id="e" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="topic">What's it about?</label>
+          <select id="topic"><option value="question">A question</option><option value="custom">A custom website design</option><option value="app">App / software quote</option><option value="other">Something else</option></select></div>
+        <div class="field"><label for="m">Message</label><textarea id="m" placeholder="Tell us about your business and what you need…" required></textarea></div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="notice" style="margin:0">This opens your email app with your message ready to send.</p>
+      </form>
+      <div class="grid" style="gap:16px">
+        <div class="card"><h3>Email</h3><p style="margin:0"><a id="em" href="#"></a></p></div>
+        <div class="card" id="waCard" hidden><h3>WhatsApp</h3><p style="margin:0"><a id="wa" href="#" target="_blank" rel="noopener">Chat with us on WhatsApp</a></p></div>
+        <div class="card"><h3>Working worldwide</h3><p style="margin:0">We work fully online with businesses in any country and time zone.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-foot"></div>
+<script src="assets/js/templates-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  const C = CONFIG, qs = new URLSearchParams(location.search);
+  if (qs.get("topic")) document.getElementById("topic").value = qs.get("topic");
+  const em = document.getElementById("em"); em.textContent = C.email; em.href = "mailto:" + C.email;
+  if (C.whatsapp) { document.getElementById("waCard").hidden = false; document.getElementById("wa").href = "https://wa.me/" + C.whatsapp; }
+  document.getElementById("cf").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target; if (!f.reportValidity()) return;
+    const v = id => document.getElementById(id).value.trim();
+    const t = document.getElementById("topic"); const topic = t.options[t.selectedIndex].text;
+    location.href = `mailto:${C.email}?subject=${encodeURIComponent(topic + " – " + v("n"))}&body=${encodeURIComponent(v("m") + "\n\n" + v("n") + "\n" + v("e"))}`;
+  });
+</script>
+</body>
+</html>
